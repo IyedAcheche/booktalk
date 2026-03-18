@@ -1,0 +1,24 @@
+node_modules
+.next
+out
+dist
+.DS_Store
+
+# env
+.env
+.env.local
+.env.*.local
+
+# data
+data/raw/
+# embeddings kept in git so the app works out of the box once ingested
+# data/embeddings/
+
+# build artifacts
+tsconfig.tsbuildinfo
+
+# local tooling (symlinks to agent skills, editor notes, etc.)
+skills/
+skills-lock.json
+updates.md
+.agents/

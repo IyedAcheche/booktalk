@@ -1,0 +1,117 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  /* Proximity: snaps near sections, doesn't force jumps mid-scroll.
+     Only pages whose children set scroll-snap-align will snap. */
+  scroll-snap-type: y proximity;
+}
+
+html,
+body {
+  background-color: #0b0b0e;
+  color: #ffffff;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Scrollbars — subtle, dark theme. */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #2a2a2e;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #3a3a40;
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  .masked-fade-b {
+    mask-image: linear-gradient(180deg, black 60%, transparent 100%);
+  }
+  /* Hide scrollbars on the book carousel while keeping swipe/scroll intact. */
+  .no-scrollbar {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  /* Brand motif: a faint ruled-paper horizon used behind quotes and
+     onboarding. Low-contrast so it never competes with content. */
+  .paper-lines {
+    background-image: repeating-linear-gradient(
+      180deg,
+      transparent 0px,
+      transparent 31px,
+      rgba(233, 214, 167, 0.07) 31px,
+      rgba(233, 214, 167, 0.07) 32px
+    );
+  }
+  /* Serif treatment for quotation-heavy sections. */
+  .font-serif-display {
+    font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia,
+      "Times New Roman", serif;
+    letter-spacing: -0.01em;
+  }
+
+  /* Voice orb: concentric ring pulse shown while listening. */
+  @keyframes orbRing {
+    0% {
+      transform: scale(1);
+      opacity: 0.7;
+    }
+    100% {
+      transform: scale(1.45);
+      opacity: 0;
+    }
+  }
+  .animate-orb-ring {
+    animation: orbRing 1.6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  }
+  .animate-orb-ring-late {
+    animation: orbRing 1.6s cubic-bezier(0.22, 1, 0.36, 1) 0.55s infinite;
+  }
+
+  /* Voice orb: thinking/processing spinner. */
+  @keyframes orbSpin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+  .animate-orb-spin {
+    animation: orbSpin 1.4s linear infinite;
+  }
+
+  /* Soft caret for live speaking caption. */
+  @keyframes orbPulseDot {
+    0%, 100% {
+      opacity: 0.35;
+      transform: scale(1);
+    }
+    50% {
+      opacity: 1;
+      transform: scale(1.25);
+    }
+  }
+  .animate-orb-pulse-dot {
+    animation: orbPulseDot 1s ease-in-out infinite;
+  }
+}
